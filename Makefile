@@ -1,10 +1,14 @@
 .PHONY: lint test clean
 
+# Builds use Forge when it is on PATH (the buildlib forge tool installs it),
+# and plain cargo otherwise.
+CARGO ?= $(if $(shell command -v forge 2>/dev/null),forge,cargo)
+
 lint:
-	cargo check --workspace --all-targets --locked
+	$(CARGO) check --workspace --all-targets --locked
 
 test:
-	cargo test --locked
+	$(CARGO) test --locked
 
 clean:
 	@if test -L ./target || { test -e ./target && ! test -d ./target; }; then \
